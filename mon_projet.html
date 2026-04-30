@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIFA — Boutique Beauté & Soins</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<!-- ==================== Page Accueil ==================== -->
+<header id="header">
+  <a href="#" class="logo">HIFA</a>
+  <nav id="nav">
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#menu">Produits</a></li>
+      <li><a href="#temoignages">Avis</a></li>
+      <li><a href="#connexion" class="nav-cta">Mon compte</a></li>
+      <li>
+        <a href="#" class="cart-icon" onclick="openCart(); return false;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ==================== Slider images ==================== -->
+<section class="hero" style="padding:0;">
+  <div class="slider-wrapper">
+
+    <div class="slide active">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1631730486572-226d1f595b68?q=80&w=1600&auto=format&fit=crop')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Nouvelle Collection 2026</span>
+        <h1>Révélez votre <em>beauté naturelle</em></h1>
+        <p>Des soins d'exception formulés pour sublimer votre peau avec des actifs naturels du Maroc.</p>
+        <a href="#menu" class="btn-primary">Découvrir la collection</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://cacheavis-beaute.marieclaire.fr/data/photo/w1536_ci/6l/les-meilleurs-soins-anti-age-pour-les-cheveux.webp?w=1600')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Soins Capillaires</span>
+        <h1>Des cheveux <em>soyeux</em> et lumineux</h1>
+        <p>Gamme capillaire enrichie à l'huile d'argan et au karité pour des cheveux en parfaite santé.</p>
+        <a href="#capillaires" class="btn-primary">Explorer la gamme</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://riha.ma/wp-content/uploads/2026/04/riha-bg-femme-siteweb-april.webp?w=1600')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-tag">Parfums de Luxe</span>
+        <h1>L'art du <em>parfum</em> à portée de main</h1>
+        <p>Une sélection exclusive de grands parfums internationaux livrés chez vous au Maroc.</p>
+        <a href="#parfums" class="btn-primary">Voir les parfums</a>
+      </div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots">
+      <div class="sdot active" onclick="goTo(0)"></div>
+      <div class="sdot" onclick="goTo(1)"></div>
+      <div class="sdot" onclick="goTo(2)"></div>
+    </div>
+
+    <div class="slider-arrows">
+      <button class="arrow-btn" onclick="prevSlide()"><i class="fa-solid fa-arrow-left"></i></button>
+      <button class="arrow-btn" onclick="nextSlide()"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATÉGORIES BANDE ==================== -->
+<div class="categories-band">
+  <a href="#menu" class="cat-item">
+    <img class="cat-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800" alt="Soins Visage">
+    <div class="cat-label">
+      <span>6 Produits</span>
+      <h3>Soins Visage</h3>
+    </div>
+  </a>
+  <a href="#capillaires" class="cat-item">
+    <img class="cat-img" src="https://cacheavis-beaute.marieclaire.fr/data/photo/w1536_ci/6l/les-meilleurs-soins-anti-age-pour-les-cheveux.webp?w=800" alt="Soins Capillaires">
+    <div class="cat-label">
+      <span>6 Produits</span>
+      <h3>Soins Capillaires</h3>
+    </div>
+  </a>
+  <a href="#parfums" class="cat-item">
+    <img class="cat-img" src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=800" alt="Parfums">
+    <div class="cat-label">
+      <span>6 Produits</span>
+      <h3>Parfums</h3>
+    </div>
+  </a>
+</div>
+
+<!-- ==================== SOINS VISAGE ==================== -->
+<section class="prd" id="menu">
+  <div class="section-header">
+    <span class="section-tag">Best-sellers</span>
+    <h2>Soins Visage</h2>
+    <p>Des formules douces et efficaces pour prendre soin de votre teint au quotidien.</p>
+  </div>
+  <div class="products">
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6YB9nZ3eErCQ1Bb0rGfqyNifVpi8WnpKPdg&s" alt="Nettoyant visage">
+      <p class="title">Nettoyant visage</p>
+      <p class="price">99.00 Dhs</p>
+      <p class="old-price">120.00 Dhs</p>
+      <div class="bar"><span style="width:60%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('f1')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://www.seskimya.com/storage/images/1/product/img_scrub-exfolIatIng-150-ml-for-face-and-body-936.jpg" alt="Gommage exfoliant">
+      <p class="title">Gommage exfoliant</p>
+      <p class="price">30.00 Dhs</p>
+      <p class="old-price">60.00 Dhs</p>
+      <div class="bar"><span style="width:80%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('f2')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJiYyNcrHu9wiGZ2zRzyDh6KjxFv-he9j-YQ&s" alt="Masque visage">
+      <p class="title">Masque visage</p>
+      <p class="price">25.00 Dhs</p>
+      <p class="old-price">35.00 Dhs</p>
+      <div class="bar"><span style="width:40%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('f3')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIFbzA9uKmo6dAKUjq6pa0EXtNegD0NKEW7g&s" alt="Retinol">
+      <p class="title">Retinol</p>
+      <p class="price">120.00 Dhs</p>
+      <p class="old-price">150.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('f4')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK3LJH5UCoElGbXl_t4Ve43ULon_e0pd7fow&s" alt="Ecran solaire">
+      <p class="title">Écran solaire</p>
+      <p class="price">150.00 Dhs</p>
+      <p class="old-price">200.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('f5')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://floraison.bio/cdn/shop/files/Floraison_Creme_Hydra_Soft.jpg?v=1775053253&width=1280" alt="Crème hydratante">
+      <p class="title">Crème hydratante</p>
+      <p class="price">130.00 Dhs</p>
+      <p class="old-price">160.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('f6')">Ajouter au panier</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOINS CAPILLAIRES ==================== -->
+<section class="prd" id="capillaires" style="background:var(--ivory);">
+  <div class="section-header">
+    <span class="section-tag">Prendre soin de vos cheveux</span>
+    <h2>Soins Capillaires</h2>
+    <p>Enrichis à l'huile d'argan et au karité pour des cheveux rayonnants de santé.</p>
+  </div>
+  <div class="products">
+    <div class="card">
+      <img src="https://lepetitolivier.fr/cdn/shop/files/1008388-le-petit-olivier-shampooing-creme-soin-nutrition-olive-karite-argan-produit.jpg?v=1698003271&width=1080" alt="Shampooing">
+      <p class="title">Shampooing</p>
+      <p class="price">200.00 Dhs</p>
+      <p class="old-price">240.00 Dhs</p>
+      <div class="bar"><span style="width:60%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('h1')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjAw29F8xp_tKIbbN34iL6X7C3FanyQdY57w&s" alt="Après-shampooing">
+      <p class="title">Après-shampooing</p>
+      <p class="price">79.00 Dhs</p>
+      <p class="old-price">89.00 Dhs</p>
+      <div class="bar"><span style="width:80%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('h2')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW5RDm_rcruK2qiOUz0yjIeeIUQ-PYqnhQ7w&s" alt="Masque Capillaire">
+      <p class="title">Masque Capillaire</p>
+      <p class="price">50.00 Dhs</p>
+      <p class="old-price">80.00 Dhs</p>
+      <div class="bar"><span style="width:40%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('h3')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-0hr0VkRM9OfZcMut-uSx_951CqLsllyPmg&s" alt="Huile Capillaire">
+      <p class="title">Huile Capillaire</p>
+      <p class="price">250.00 Dhs</p>
+      <p class="old-price">300.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('h4')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYuf2yLjIsB8sEL16PHqz19ZNm77-cUJXVtg&s" alt="Sérum cheveux">
+      <p class="title">Sérum cheveux</p>
+      <p class="price">90.00 Dhs</p>
+      <p class="old-price">110.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('h5')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://cosmetique.tn/21639-thickbox_default/facilitateur-de-brushing-1000-ml-k-reine.jpg" alt="Fixateur">
+      <p class="title">Fixateur coiffant</p>
+      <p class="price">100.00 Dhs</p>
+      <p class="old-price">120.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('h6')">Ajouter au panier</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PARFUMS ==================== -->
+<section class="prd" id="parfums">
+  <div class="section-header">
+    <span class="section-tag">Fragrances d'exception</span>
+    <h2>Parfums</h2>
+    <p>Une sélection exclusive de grands parfums internationaux, livrés au Maroc.</p>
+  </div>
+  <div class="products">
+    <div class="card">
+      <img src="https://facesbeauty.ma/media/catalog/product/cache/6458761736b0f9ae6a52a8f115b1b964/5/6/564565_swatch_1.jpg" alt="Miss Dior EDP">
+      <p class="title">Miss Dior Eau de Parfum</p>
+      <p class="price">1 300.00 Dhs</p>
+      <p class="old-price">1 392.00 Dhs</p>
+      <div class="bar"><span style="width:60%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('p1')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://facesbeauty.ma/media/catalog/product/cache/6458761736b0f9ae6a52a8f115b1b964/1/_/1_7.png" alt="Paradoxe Radical">
+      <p class="title">Paradoxe Radical Essence</p>
+      <p class="price">1 360.00 Dhs</p>
+      <p class="old-price">1 470.00 Dhs</p>
+      <div class="bar"><span style="width:80%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('p2')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://facesbeauty.ma/media/catalog/product/cache/6458761736b0f9ae6a52a8f115b1b964/y/s/ysl_dmi_fraw_libre_l_eau-nue-25_digital-still-life_duo-50ml_edp_eau-nue_water-effect_square_3000x3000px_rgb.jpg" alt="YSL Libre">
+      <p class="title">Yves Saint Laurent Libre</p>
+      <p class="price">1 000.00 Dhs</p>
+      <p class="old-price">1 200.00 Dhs</p>
+      <div class="bar"><span style="width:40%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('p3')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://facesbeauty.ma/media/catalog/product/cache/605df3016a26aeb30bbd1f2d215abde1/c/a/capture_d_e_cran_2025-05-13_104113.png" alt="Valentino">
+      <p class="title">Valentino</p>
+      <p class="price">1 470.00 Dhs</p>
+      <p class="old-price">1 480.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('p4')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://facesbeauty.ma/media/catalog/product/cache/6458761736b0f9ae6a52a8f115b1b964/8/8/888066075145_5.jpg" alt="Ombré Leather">
+      <p class="title">Ombré Leather EDP</p>
+      <p class="price">1 700.00 Dhs</p>
+      <p class="old-price">1 761.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('p5')">Ajouter au panier</button>
+    </div>
+    <div class="card">
+      <img src="https://facesbeauty.ma/media/catalog/product/cache/6458761736b0f9ae6a52a8f115b1b964/p/1/p10047537_1.jpg" alt="Carolina Herrera">
+      <p class="title">Carolina Herrera</p>
+      <p class="price">1 550.00 Dhs</p>
+      <p class="old-price">1 650.00 Dhs</p>
+      <div class="bar"><span style="width:30%"></span></div>
+      <button class="add-cart-btn" onclick="addToCart('p6')">Ajouter au panier</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TÉMOIGNAGES ==================== -->
+<section class="testimonials" id="temoignages">
+  <div class="section-header">
+    <span class="section-tag">Ce qu'elles disent</span>
+    <h2>Avis de nos clientes</h2>
+    <p>La satisfaction de nos clientes est notre plus belle récompense.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Ma peau n'a jamais été aussi lumineuse. La crème hydratante est devenue mon indispensable quotidien. »</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-info">
+          <strong>Fatima Z.</strong>
+          <span>Casablanca</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Je commande le shampooing à l'argan depuis 6 mois. Mes cheveux sont transformés, brillants et hydratés. »</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-info">
+          <strong>Nadia B.</strong>
+          <span>Rabat</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Le parfum Miss Dior que j'ai commandé est 100% authentique. Livraison rapide et emballage soigné ! »</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-info">
+          <strong>Salma M.</strong>
+          <span>Marrakech</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BULLETIN ==================== -->
+<section class="newsletter-section">
+  <span class="section-tag">Newsletter</span>
+  <h2>Restez <em>belle</em> & informée</h2>
+  <p>Inscrivez-vous pour recevoir nos offres exclusives et les dernières nouveautés beauté.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Votre adresse e-mail...">
+    <button onclick="handleNewsletter()">S'inscrire</button>
+  </div>
+</section>
+
+<!-- ==================== CONNEXION ==================== -->
+<section class="auth-section" id="connexion">
+  <div class="auth-box">
+    <h2>Mon Compte</h2>
+    <p>Connectez-vous pour suivre vos commandes et accéder à vos avantages.</p>
+
+    <div class="form-group">
+      <label for="nom">Nom et Prénom</label>
+      <input id="nom" type="text" placeholder="Votre nom complet">
+    </div>
+    <div class="form-group">
+      <label for="gmail">Adresse e-mail</label>
+      <input id="gmail" type="email" placeholder="exemple@gmail.com">
+    </div>
+    <div class="form-group">
+      <label for="numero">Numéro de téléphone</label>
+      <input id="numero" type="tel" placeholder="+212 6XX XXX XXX">
+    </div>
+    <button class="form-submit" onclick="handleConnexion()">Se connecter</button>
+  </div>
+</section>
+
+<!-- ==================== PIED DE PAGE ==================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="color:white; margin-bottom:18px; display:inline-block;">HIFA</a>
+      <p>Votre boutique de soins et de beauté au Maroc. Produits naturels soigneusement sélectionnés pour les cheveux, la peau et des parfums de luxe. Qualité garantie, prix abordables.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-house"></i>Accueil</a></li>
+        <li><a href="#menu"><i class="fa-solid fa-spa"></i>Soins visage</a></li>
+        <li><a href="#capillaires"><i class="fa-solid fa-wand-magic-sparkles"></i>Soins capillaires</a></li>
+        <li><a href="#parfums"><i class="fa-solid fa-spray-can-sparkles"></i>Parfums</a></li>
+        <li><a href="#connexion"><i class="fa-solid fa-user"></i>Mon compte</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Service client</h4>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-truck"></i>Livraison & retours</a></li>
+        <li><a href="#"><i class="fa-solid fa-shield-halved"></i>Confidentialité</a></li>
+        <li><a href="#"><i class="fa-solid fa-circle-question"></i>FAQ</a></li>
+        <li><a href="#"><i class="fa-solid fa-headset"></i>Contactez-nous</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li><i class="fa-solid fa-location-dot"></i> Marrakeche, Maroc</li>
+        <li><i class="fa-solid fa-phone"></i> +212 6XX XXX XXX</li>
+        <li><i class="fa-solid fa-envelope"></i> contact@hifa.ma</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 <a href="#" style="color:var(--gold);">HIFA</a>. Tous droits réservés — Fait avec ❤️ au Maroc</p>
+    <div class="payment-logos">
+      <span>VISA</span>
+      <span>MASTERCARD</span>
+      <span>COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== BOUTON DU PANIER (flottant) ==================== -->
+<button id="hifa-cart-btn" onclick="openCart()" title="Mon panier">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+    <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <path d="M16 10a4 4 0 01-8 0" stroke-linecap="round"/>
+  </svg>
+  <span id="hifa-cart-badge">0</span>
+</button>
+
+<!-- ==================== SUPERPOSITION DU PANIER ==================== -->
+<div id="hifa-cart-overlay" onclick="closeCart()"></div>
+
+<!-- ==================== TIROIR DE CHARIOT ==================== -->
+<div id="hifa-cart-drawer">
+  <div class="hifa-cart-header">
+    <h2>🛒 Mon Panier</h2>
+    <button class="hifa-cart-close-btn" onclick="closeCart()">✕</button>
+  </div>
+
+  <div id="hifa-cart-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    <span>Votre panier est vide</span>
+  </div>
+
+  <div id="hifa-cart-list"></div>
+
+  <div class="hifa-cart-footer">
+    <div class="hifa-cart-footer-row">
+      <span>Total</span>
+      <span id="hifa-cart-total">0.00 Dhs</span>
+    </div>
+    <button class="hifa-checkout-btn" onclick="alert('Redirection vers la page de paiement…')">
+      Commander →
+    </button>
+  </div>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script src="scrept.js"></script>
+
+</body>
+</html>
